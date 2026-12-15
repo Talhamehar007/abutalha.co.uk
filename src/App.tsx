@@ -8,14 +8,14 @@ import {
   ChevronDown,
   Code2,
   Copy,
+  Cpu,
   Database,
+  FileCode2,
   Github,
-  HardDrive,
   Mail,
   MapPin,
   Menu,
   Moon,
-  Search,
   Server,
   Sun,
   Terminal,
@@ -24,93 +24,115 @@ import {
 
 const profile = {
   email: "abutalha.gb@proton.me",
-  github: "https://github.com/talhamehar007",
-  twitter: "https://twitter.com/talhamehar007",
+  github: "https://github.com/Talhamehar007",
+  twitter: "https://x.com/talhamehar007",
 };
 const navigation = [
   { label: "About", href: "#about" },
   { label: "Projects", href: "#projects" },
   { label: "Now", href: "#now" },
 ];
-type Category = "All" | "Homelab" | "Automation" | "Computer vision";
+type Category =
+  | "All"
+  | "Systems & Native"
+  | "Homelab"
+  | "Automation"
+  | "Computer vision";
 const categories: Category[] = [
   "All",
+  "Systems & Native",
   "Homelab",
   "Automation",
   "Computer vision",
 ];
-const projects = [
+type Project = {
+  title: string;
+  category: Category;
+  status: string;
+  description: string;
+  tools: string[];
+  icon: typeof Server;
+  visual: string;
+  detail: string;
+  repoUrl?: string;
+};
+const projects: Project[] = [
   {
-    title: "A little home on my own server",
-    category: "Homelab" as Category,
-    status: "IN EVERYDAY USE",
+    title: "dog — cat is for CLI, dog is for GUI",
+    category: "Systems & Native",
+    status: "OPEN SOURCE",
     description:
-      "My self-hosted media corner. Movies, shows, and the surprisingly interesting problem of getting everything to play nicely together.",
-    tools: ["Docker", "Jellyfin", "Linux"],
-    icon: Server,
-    visual: "homelab",
+      "Lightweight native Rust GUI source code viewer and editor built for instant startup and crisp syntax highlighting on macOS.",
+    tools: ["Rust", "egui", "syntect"],
+    icon: FileCode2,
+    visual: "backup",
+    repoUrl: "https://github.com/Talhamehar007/dog",
     detail:
-      "Built around Jellyfin, Radarr, Sonarr, Prowlarr, and qBittorrent. Most of the learning happens between the apps: storage layouts, permissions, networking, and working out what a log is trying to tell me.",
+      "Built in Rust with egui and syntect so opening a file from the terminal feels instantaneous without launching a heavy IDE. Focused on clean keyboard navigation, fast rendering, and zero Electron overhead.",
   },
   {
-    title: "Teaching a camera to notice things",
-    category: "Computer vision" as Category,
+    title: "Native Apple Silicon for gpufetch",
+    category: "Systems & Native",
+    status: "OPEN SOURCE",
+    description:
+      "Added native macOS Metal and IOKit GPU detection for M1–M5 Apple Silicon chips, alongside CLI flags and macOS build fixes.",
+    tools: ["C++", "Metal", "IOKit"],
+    icon: Cpu,
+    visual: "vision",
+    repoUrl: "https://github.com/Talhamehar007/gpufetch",
+    detail:
+      "A fork of Dr-Noob/gpufetch extending hardware probing to Apple Silicon via Metal and IOKit APIs, adding M1–M5 GPU detection, --list-gpus support, and clean macOS builds alongside companion cpufetch work.",
+  },
+  {
+    title: "Immich on Apple Silicon & video AI",
+    category: "Homelab",
+    status: "IN EVERYDAY USE",
+    description:
+      "Organising my personal photo library with Immich—and pushing it further with native Apple Silicon ML, VideoToolbox, and custom HLS.",
+    tools: ["Immich", "CoreML", "VideoToolbox"],
+    icon: Database,
+    visual: "homelab",
+    repoUrl: "https://github.com/Talhamehar007/immich-experimental",
+    detail:
+      "Running self-hosted Immich with PostgreSQL, Redis, and encrypted Restic/Rclone backups, plus experimental forks exploring native Apple Silicon ML inference, multi-frame video AI, and Core Image thumbnails.",
+  },
+  {
+    title: "Teaching cameras & screens to notice things",
+    category: "Computer vision",
     status: "WORK IN PROGRESS",
     description:
-      "An experiment in turning camera streams into useful events. Exploring motion detection, recordings, and how computers make sense of video.",
-    tools: ["Python", "OpenCV", "YOLO"],
+      "Turning live camera streams and desktop captures into useful local AI events—from RTSP/YOLO experiments to Rust screen capture.",
+    tools: ["Rust", "Python", "OpenCV"],
     icon: Camera,
-    visual: "vision",
-    detail:
-      "An active personal build using RTSP streams and MediaMTX, with OpenCV and YOLO experiments. I’m figuring out the pieces one at a time: stream handling, event clips, retention, and logs that help when something breaks.",
-  },
-  {
-    title: "Backups I can actually trust",
-    category: "Automation" as Category,
-    status: "ALWAYS IMPROVING",
-    description:
-      "Small scripts with an important job: keeping my data safe, making backups repeatable, and remembering to test the restore.",
-    tools: ["Restic", "Rclone", "Bash"],
-    icon: HardDrive,
-    visual: "backup",
-    detail:
-      "Local and remote backup workflows with Restic, Borg, Rclone, and Rsync. I’m interested in encryption, sensible retention, and making it obvious what ran and what didn’t. A backup is much more reassuring after a restore test.",
-  },
-  {
-    title: "A home for my photo library",
-    category: "Homelab" as Category,
-    status: "IN EVERYDAY USE",
-    description:
-      "Organising a personal photo collection with Immich, and learning how the photos, database, and backups fit together.",
-    tools: ["Immich", "PostgreSQL", "Docker"],
-    icon: Database,
     visual: "photos",
+    repoUrl: "https://github.com/Talhamehar007/screen-capture",
     detail:
-      "Running Immich with PostgreSQL and Redis, with Restic and Rclone in the backup workflow. The part I care about most is understanding where the data lives and how I would recover the whole service.",
+      "Combines RTSP camera stream processing (MediaMTX, OpenCV, YOLO) with a lightweight native Rust screen-capture engine built for privacy-first local AI workflows.",
   },
   {
-    title: "Scripts for the repetitive stuff",
-    category: "Automation" as Category,
-    status: "PERSONAL TOOLING",
+    title: "macOS Fastfetch & fetch-logos",
+    category: "Automation",
+    status: "OPEN SOURCE",
     description:
-      "Command-line helpers for downloading, organising, and archiving media. A few less manual steps, a few more useful logs.",
-    tools: ["Python", "yt-dlp", "Bash"],
+      "Bringing Apple Silicon & Intel support, an Apple pixelmark, auto-scaled tall layouts, and decrypt animations to terminal fetchers.",
+    tools: ["Python", "Fastfetch", "macOS"],
     icon: Terminal,
     visual: "scripts",
+    repoUrl: "https://github.com/Talhamehar007/fetch-logos",
     detail:
-      "Personal workflows built with yt-dlp, gallery-dl, Python, Bash, and uv. I’m working towards commands that can be run again without duplicating everything, with archive files, metadata, and clear output.",
+      "Fork of fetch-logos tailored for macOS terminals alongside personal CLI automation helpers (yt-dlp, uv, Bash, lazy-potato) focused on repeatable runs and clean terminal output.",
   },
   {
-    title: "Making sense of the messy bits",
-    category: "Automation" as Category,
-    status: "ONGOING EXPERIMENTS",
+    title: "A little home on my own server",
+    category: "Homelab",
+    status: "IN EVERYDAY USE",
     description:
-      "Little search tools and local databases that turn a pile of files, logs, or service information into something I can actually use.",
-    tools: ["Python", "SQLite", "Shell"],
-    icon: Search,
+      "My self-hosted corner: media, Gitea, personal sites, and automated encrypted backups I actually restore-test.",
+    tools: ["Docker", "Linux", "Restic"],
+    icon: Server,
     visual: "search",
     detail:
-      "Small local experiments in searching structured data and inspecting how services behave. Mostly Python, SQLite, shell commands, and a reason to understand a little more about Docker and networking.",
+      "Self-hosted stack spanning Jellyfin, Gitea, Nginx/Docker containers, and Restic/Rclone backup scripts. Most of the real learning happens between services—networking, permissions, storage layout, and clean recovery.",
   },
 ];
 
@@ -119,16 +141,16 @@ function ProjectArt({ kind }: { kind: string }) {
     return (
       <div className="project-art lab-art" aria-hidden="true">
         <div className="lab-node">
-          <Server size={22} />
-          <span>my homelab</span>
+          <Database size={22} />
+          <span>immich + apple silicon</span>
         </div>
         <div className="lab-connections" />
         <div className="lab-services">
-          <span>media</span>
-          <span>photos</span>
-          <span>backups</span>
+          <span>CoreML</span>
+          <span>VideoToolbox</span>
+          <span>HLS</span>
         </div>
-        <span className="art-small-label">A LITTLE SELF-HOSTED WORLD</span>
+        <span className="art-small-label">LOCAL-FIRST PHOTO &amp; VIDEO AI</span>
       </div>
     );
   if (kind === "vision")
@@ -137,12 +159,12 @@ function ProjectArt({ kind }: { kind: string }) {
         <div className="vision-cross cross-one" />
         <div className="vision-cross cross-two" />
         <div className="detect-box">
-          <span>curiosity detected</span>
-          <Camera size={36} strokeWidth={1} />
+          <span>Apple M1–M5 Metal</span>
+          <Cpu size={36} strokeWidth={1.1} />
           <i />
         </div>
         <span className="art-small-label">
-          COMPUTER VISION / CONCEPT SKETCH
+          METAL + IOKIT GPU PROBING
         </span>
       </div>
     );
@@ -151,23 +173,23 @@ function ProjectArt({ kind }: { kind: string }) {
       <div className="project-art backup-art" aria-hidden="true">
         <div className="backup-terminal">
           <span>
-            <i>~</i> $ backup --and-verify
+            <i>~</i> $ dog src/main.rs
           </span>
           <span>
-            <Check size={12} /> save the important stuff
+            <Check size={12} /> native Rust + egui window
           </span>
           <span>
-            <Check size={12} /> check it’s really there
+            <Check size={12} /> instant syntect highlighting
           </span>
           <span>
-            <Check size={12} /> breathe a little easier
+            <Check size={12} /> zero Electron overhead
           </span>
         </div>
-        <span className="art-small-label">A SIMPLE IDEA. A USEFUL HABIT.</span>
+        <span className="art-small-label">CAT IS FOR CLI. DOG IS FOR GUI.</span>
       </div>
     );
   const Icon =
-    kind === "photos" ? Database : kind === "scripts" ? Terminal : Search;
+    kind === "photos" ? Camera : kind === "scripts" ? Terminal : Server;
   return (
     <div
       className={`project-art small-project-art ${kind}-art`}
@@ -176,10 +198,10 @@ function ProjectArt({ kind }: { kind: string }) {
       <Icon size={36} strokeWidth={1.2} />
       <span>
         {kind === "photos"
-          ? "memories, with a backup plan"
+          ? "streams, frames, local AI events"
           : kind === "scripts"
-            ? "less repetition. more automation."
-            : "a little order in the noise"}
+            ? "macOS fetchers & CLI tooling"
+            : "self-hosted services & tested backups"}
       </span>
     </div>
   );
@@ -315,9 +337,10 @@ function App() {
               <em>out of curiosity.</em>
             </h1>
             <p className="hero-description">
-              A computer science enthusiast based in London, following
-              interesting ideas down the rabbit hole. Usually writing Python,
-              tinkering with my homelab, or figuring out how something works.
+              A self-taught developer based in London, following interesting
+              ideas down the rabbit hole. Usually writing Rust, Python, or C++,
+              tinkering with Apple Silicon &amp; my homelab, or figuring out how
+              something works.
             </p>
             <div className="hero-actions">
               <a href="#projects" className="button button-dark">
@@ -366,14 +389,16 @@ function App() {
                     {"    "}interests = [{"\n"}
                     {"        "}
                     <span className="code-green">
-                      "code & little automations"
+                      "native Rust &amp; C++ tools"
+                    </span>
+                    ,{"\n"}
+                    {"        "}
+                    <span className="code-green">
+                      "Apple Silicon ML &amp; media"
                     </span>
                     ,{"\n"}
                     {"        "}
                     <span className="code-green">"self-hosted everything"</span>
-                    ,{"\n"}
-                    {"        "}
-                    <span className="code-green">"how computers see"</span>
                     {"\n"}
                     {"    "}]{"\n\n"}
                     {"    "}
@@ -410,15 +435,17 @@ function App() {
           <div className="shell interest-strip-inner">
             <span className="strip-label">MY KIND OF RABBIT HOLES</span>
             <div>
+              <span>Rust</span>
+              <i>✳</i>
               <span>Python</span>
               <i>✳</i>
-              <span>Linux</span>
+              <span>Apple Silicon</span>
               <i>✳</i>
               <span>Self-hosting</span>
               <i>✳</i>
               <span>Computer vision</span>
               <i>✳</i>
-              <span>Small web things</span>
+              <span>3D &amp; Web</span>
             </div>
           </div>
         </div>
@@ -532,15 +559,28 @@ function App() {
                   status,
                   detail,
                   visual,
+                  repoUrl,
                   icon: Icon,
                 }) => (
                   <article className="project-card" key={title}>
                     <ProjectArt kind={visual} />
                     <div className="project-content">
-                      <p className="project-status">
-                        <span className="status-dot" />
-                        {status}
-                      </p>
+                      <div className="project-status-row">
+                        <p className="project-status">
+                          <span className="status-dot" />
+                          {status}
+                        </p>
+                        {repoUrl && (
+                          <a
+                            className="project-repo-link"
+                            href={repoUrl}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                          >
+                            GitHub <ArrowUpRight size={12} />
+                          </a>
+                        )}
+                      </div>
                       <h3>{title}</h3>
                       <p className="project-description">{description}</p>
                       <div className="tool-tags">
@@ -590,31 +630,37 @@ function App() {
           <div className="now-grid">
             <article className="now-card now-learning">
               <span className="now-label">
-                <Code2 size={16} /> LEARNING
+                <Code2 size={16} /> BUILDING
               </span>
               <h3>
-                Going a little deeper <br />
-                with Python.
+                Native tools in <br />
+                Rust &amp; C++.
               </h3>
               <p>
-                Better scripts, clearer logs, and understanding the code behind
-                the thing that finally works.
+                Fast, local-first desktop and CLI software like{" "}
+                <code>dog</code> and Metal/IOKit hardware utilities without
+                heavy runtimes.
               </p>
-              <span className="note-footer">
-                one small experiment at a time <ArrowUpRight size={15} />
-              </span>
+              <a
+                className="note-footer"
+                href="#projects"
+                onClick={() => setCategory("Systems & Native")}
+              >
+                see native projects <ArrowUpRight size={15} />
+              </a>
             </article>
             <article className="now-card now-building">
               <span className="now-label">
-                <Camera size={16} /> EXPLORING
+                <Cpu size={16} /> EXPLORING
               </span>
               <h3>
-                Seeing the world <br />
-                through code.
+                Local AI, 3D &amp; <br />
+                Apple Silicon.
               </h3>
               <p>
-                Camera streams, OpenCV, and the interesting gap between a frame
-                of video and a useful event.
+                Pushing CoreML, VideoToolbox, camera vision, and interactive
+                Three.js/WebGL2 builds on M-series hardware without cloud
+                lock-in.
               </p>
               <a
                 className="note-footer"
@@ -633,8 +679,8 @@ function App() {
                 one more container.
               </h3>
               <p>
-                Keeping the homelab useful, the backups understandable, and the
-                temptation to overcomplicate it in check.
+                Keeping Immich, Gitea, self-hosted sites, and encrypted backups
+                useful and understandable—without letting complexity win.
               </p>
               <a
                 className="note-footer"

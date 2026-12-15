@@ -971,6 +971,13 @@ h2 em {
 .project-content {
   padding: 23px 23px 0;
 }
+.project-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 13px;
+}
 .project-status {
   font:
     7px "DM Mono",
@@ -980,7 +987,24 @@ h2 em {
   display: flex;
   align-items: center;
   gap: 7px;
-  margin: 0 0 13px;
+  margin: 0;
+}
+.project-repo-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+  font:
+    8px "DM Mono",
+    monospace;
+  letter-spacing: 0.4px;
+  color: var(--muted);
+  text-decoration: none;
+  border-bottom: 1px solid transparent;
+  transition: color 0.16s, border-color 0.16s;
+}
+.project-repo-link:hover {
+  color: var(--ink);
+  border-bottom-color: var(--ink);
 }
 .project-status .status-dot {
   height: 5px;
